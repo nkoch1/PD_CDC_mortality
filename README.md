@@ -1,6 +1,5 @@
 # Parkinson's Disease CDC Mortality Analysis Project - Overview
 
-## Project Overview
 
 **Objective:** Examine Parkinson's mortality trends across the United States using CDC mortality data (2018-2024) to generate evidence-based insights for healthcare research and policy.
 
@@ -119,6 +118,10 @@ The database can analyze mortality by:
 ## Key Analyses
 
 ### Q1: Geographic Prioritization
+
+
+
+
 **Question:** Which states should be prioritized for research on Parkinson's mortality?
 
 **Approach:**
@@ -127,9 +130,11 @@ The database can analyze mortality by:
 3. Identify states significantly above US average
 4. Assess consistency across multiple-cause and underlying-cause mortality
 
-**Output:** Ranked list of priority states for research investigation
+**Report:**  [Q1 Geographic Prioritization Results Report](/reports/Q1_geographic_prioritization/Q1_geogrpahic_prioritization.md)
 
-**Notebook:** `notebooks/q1_geographic_prioritization.ipynb`
+**Analysis Notebook:** [q1_geographic_prioritization](/notebooks/q1_geographic_prioritization.ipynb)
+
+**Output:** Ranked list of priority states for research investigation
 
 ---
 
