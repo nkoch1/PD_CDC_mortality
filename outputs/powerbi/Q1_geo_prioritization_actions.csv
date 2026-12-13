@@ -1,0 +1,7 @@
+﻿action,action_order,action_color,font_color,rule
+Investigate first,1,#b2182b,#ffffff,Priority and passes all 3 checks
+"Investigate, with caveat",2,#ef8a62,#000000,Priority and passes 2 of 3 checks
+Lower confidence,3,#fddbc7,#000000,Priority but passes <= 1 check
+Watch list,4,#ffffbf,#000000,Significantly but modestly (< 10 %) or not persistently high
+Not different,5,#d9d9d9,#000000,Not different from the rest of the US
+Low (comparator),6,#4393c3,#000000,Significantly below the rest of the US; useful comparator

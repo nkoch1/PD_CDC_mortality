@@ -1,0 +1,28 @@
+{
+  "name": "Q1_geo_prioritization",
+  "dataColors": ["#b2182b", "#ef8a62", "#fddbc7", "#ffffbf", "#d9d9d9", "#4393c3", "#636363", "#404040"],
+  "foreground": "#252423",
+  "background": "#ffffff",
+  "tableAccent": "#404040",
+  "textClasses": {
+    "title": { "fontFace": "Segoe UI Semibold", "fontSize": 14, "color": "#252423" },
+    "header": { "fontFace": "Segoe UI Semibold", "fontSize": 12, "color": "#252423" },
+    "label": { "fontFace": "Segoe UI", "fontSize": 10, "color": "#252423" },
+    "callout": { "fontFace": "Segoe UI", "fontSize": 32, "color": "#252423" }
+  },
+  "visualStyles": {
+    "tableEx": {
+      "*": {
+        "columnHeaders": [{ "backColor": { "solid": { "color": "#404040" } }, "fontColor": { "solid": { "color": "#ffffff" } }, "fontSize": 9, "wordWrap": true }],
+        "values": [{ "fontSize": 9, "wordWrap": true }],
+        "grid": [{ "rowPadding": 3 }]
+      }
+    },
+    "slicer": {
+      "*": {
+        "selection": [{ "singleSelect": true, "strictSingleSelect": true }],
+        "data": [{ "mode": "Dropdown" }]
+      }
+    }
+  }
+}

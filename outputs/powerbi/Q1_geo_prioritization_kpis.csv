@@ -1,0 +1,4 @@
+﻿scope,scope_label,us_rate,us_deaths,n_priority,n_investigate_first,investigate_first_deaths,investigate_first_share_pct
+All,All persons,13.94223,401017,17,6,54200,13.51564
+Female,Women,9.09451,152844,16,3,14373,9.40371
+Male,Men,20.78067,248173,18,6,20827,8.39213

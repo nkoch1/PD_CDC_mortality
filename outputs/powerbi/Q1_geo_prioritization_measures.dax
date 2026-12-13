@@ -1,0 +1,90 @@
+// Q1_geo_prioritization — DAX measures
+// Create a measure table first: Home > Enter data > name it "_Measures" (one empty column), then
+// for each block: Modeling > New measure, paste "Name = expression".
+// Table names assume the queries are named as in Q1_geo_prioritization_PowerQuery.m.
+
+// ---------- Selection ----------
+Selected Scope =
+SELECTEDVALUE ( Q1_geo_prioritization_scope[scope], "All" )
+
+Scope Who =
+// "" for all persons, " (women)" / " (men)" otherwise — mirrors the Plotly KPI labels
+VAR s = [Selected Scope]
+RETURN SWITCH ( s, "Female", " (women)", "Male", " (men)", "" )
+
+Dashboard Title =
+SELECTEDVALUE ( Q1_geo_prioritization_scope[title] )
+
+Dashboard Subtitle =
+SELECTEDVALUE ( Q1_geo_prioritization_scope[subtitle] )
+
+// ---------- KPI 1: national age-adjusted rate ----------
+US Rate =
+SELECTEDVALUE ( Q1_geo_prioritization_kpis[us_rate] )
+
+KPI1 Label =
+"US age-adjusted rate" & [Scope Who] & UNICHAR ( 10 ) & "Parkinson's deaths per 100,000, 2018–2024"
+
+// ---------- KPI 2: priority states ----------
+Priority States =
+CALCULATE (
+    COUNTROWS ( Q1_geo_prioritization_states ),
+    Q1_geo_prioritization_states[is_priority] = TRUE ()
+) + 0
+
+KPI2 Label =
+"States persistently ≥ 10 % above" & UNICHAR ( 10 ) & "the rest of the US (Priority)"
+
+// ---------- KPI 3: investigate first ----------
+Investigate First States =
+CALCULATE (
+    COUNTROWS ( Q1_geo_prioritization_states ),
+    Q1_geo_prioritization_states[is_investigate_first] = TRUE ()
+) + 0
+
+KPI3 Label =
+"States to investigate first" & UNICHAR ( 10 ) & "pass all three evidence checks"
+
+// ---------- KPI 4: share of US Parkinson's deaths in investigate-first states ----------
+Investigate First Deaths =
+CALCULATE (
+    SUM ( Q1_geo_prioritization_states[deaths] ),
+    Q1_geo_prioritization_states[is_investigate_first] = TRUE ()
+) + 0
+
+US Deaths =
+SELECTEDVALUE ( Q1_geo_prioritization_kpis[us_deaths] )
+
+Investigate First Share =
+// format the measure as Percentage with 1 decimal
+DIVIDE ( [Investigate First Deaths], [US Deaths] )
+
+KPI4 Label =
+"Share of US Parkinson's deaths" & [Scope Who] & UNICHAR ( 10 )
+    & "in 'investigate first' states (" & FORMAT ( [Investigate First Deaths], "#,0" ) & " deaths)"
+
+// ---------- Conditional formatting helpers ----------
+Action Color =
+SELECTEDVALUE ( Q1_geo_prioritization_states[action_color] )
+
+Action Font Color =
+SELECTEDVALUE ( Q1_geo_prioritization_states[action_font_color] )
+
+// ---------- Tooltip text (map and chart) ----------
+State Tooltip =
+VAR r = SELECTEDVALUE ( Q1_geo_prioritization_states[rate] )
+VAR rr = SELECTEDVALUE ( Q1_geo_prioritization_states[rate_ratio] )
+VAR d = SELECTEDVALUE ( Q1_geo_prioritization_states[deaths] )
+RETURN
+    SELECTEDVALUE ( Q1_geo_prioritization_states[action] ) & UNICHAR ( 10 )
+        & "Rate " & FORMAT ( r, "0.0" ) & " per 100,000" & UNICHAR ( 10 )
+        & FORMAT ( rr, "0.00" ) & "× rest of US" & UNICHAR ( 10 )
+        & "Deaths " & FORMAT ( d, "#,0" ) & UNICHAR ( 10 )
+        & "Tier: " & SELECTEDVALUE ( Q1_geo_prioritization_states[tier] )
+
+// ---------- Validation (should equal the notebook values in Q1_geo_prioritization_kpis.csv) ----------
+Check Priority Count =
+IF ( [Priority States] = SELECTEDVALUE ( Q1_geo_prioritization_kpis[n_priority] ), "OK", "MISMATCH" )
+
+Check Investigate First Count =
+IF ( [Investigate First States] = SELECTEDVALUE ( Q1_geo_prioritization_kpis[n_investigate_first] ), "OK", "MISMATCH" )

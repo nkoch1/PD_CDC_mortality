@@ -1,0 +1,138 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Q1_geo_prioritization — priority states: rate ratio vs rest of US (age-adjusted, 95 % CI); dotted line = 10 % threshold. Fields: state, rate_ratio, rr_lcl, rr_ucl, action, action_color, priority_rank, rate, rest_rate, deaths, caveat (all 'Don't summarize').",
+  "data": {
+    "name": "dataset"
+  },
+  "transform": [
+    {
+      "filter": "datum.rate_ratio != null"
+    }
+  ],
+  "layer": [
+    {
+      "mark": {
+        "type": "rule",
+        "strokeDash": [
+          2,
+          2
+        ],
+        "color": "grey"
+      },
+      "encoding": {
+        "x": {
+          "datum": 1.1
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "rule",
+        "color": "grey"
+      },
+      "encoding": {
+        "x": {
+          "datum": 1.0
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "rule",
+        "color": "#636363"
+      },
+      "encoding": {
+        "y": {
+          "field": "state",
+          "type": "nominal",
+          "title": null,
+          "sort": {
+            "field": "rate_ratio",
+            "order": "descending"
+          },
+          "axis": {
+            "labelFontSize": 10
+          }
+        },
+        "x": {
+          "field": "rr_lcl",
+          "type": "quantitative"
+        },
+        "x2": {
+          "field": "rr_ucl"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "size": 110,
+        "stroke": "black",
+        "strokeWidth": 0.6
+      },
+      "encoding": {
+        "y": {
+          "field": "state",
+          "type": "nominal",
+          "title": null,
+          "sort": {
+            "field": "rate_ratio",
+            "order": "descending"
+          },
+          "axis": {
+            "labelFontSize": 10
+          }
+        },
+        "x": {
+          "field": "rate_ratio",
+          "type": "quantitative",
+          "scale": {
+            "zero": false
+          },
+          "title": "Rate ratio vs rest of US (age-adjusted, 95 % CI); dotted line = 10 % threshold"
+        },
+        "color": {
+          "field": "action_color",
+          "type": "nominal",
+          "scale": null,
+          "legend": null
+        },
+        "tooltip": [
+          {
+            "field": "state",
+            "title": "State"
+          },
+          {
+            "field": "action",
+            "title": "Action"
+          },
+          {
+            "field": "rate_ratio",
+            "title": "× rest of US",
+            "format": ".2f"
+          },
+          {
+            "field": "rate",
+            "title": "Rate",
+            "format": ".1f"
+          },
+          {
+            "field": "rest_rate",
+            "title": "Rest of US rate",
+            "format": ".1f"
+          },
+          {
+            "field": "deaths",
+            "title": "Deaths",
+            "format": ",.0f"
+          },
+          {
+            "field": "caveat",
+            "title": "Caveat"
+          }
+        ]
+      }
+    }
+  ]
+}
