@@ -1,0 +1,21 @@
+name: rwd-project
+
+channels:
+  - conda-forge
+
+dependencies:
+  - python=3.11
+  - pandas
+  - numpy
+  - scipy
+  - scikit-learn
+  - statsmodels
+  - matplotlib
+  - seaborn
+  - plotly
+  - jupyterlab
+  - openpyxl
+  - pyarrow
+  - pytest
+  - pip
+

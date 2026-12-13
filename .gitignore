@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv*/
+venv*/
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Environment
+.env
+*.env
+
+
+# Outputs
+outputs/logs/
+
+# Power BI
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Folders
+/Old_files/
+/__pycache__/
+
+# Files
+PROJECT_TODO.md
